@@ -1,21 +1,18 @@
 :root {
-  --ink-900: #1E120C;
-  --ink-800: #2B1A12;
-  --ink-700: #3B2519;
-  --ink-600: #4E3322;
-  --cream: #F6EBDD;
-  --cream-dim: #D9C8B3;
-  --yellow: #F5C33B;
-  --blue: #1D4E9E;
-  --red: #B02D26;
+  --ink: #111111;
+  --white: #FFFFFF;
+  --yellow: #F4C418;
+  --blue: #3172D8;
+  --red: #FF7373;
+  --pale: #FFFB9C;
 
   --radius-s: 8px;
   --radius-m: 16px;
   --radius-l: 28px;
 
-  --e1: 0 1px 2px rgba(20, 10, 4, 0.18), 0 2px 6px rgba(20, 10, 4, 0.14);
-  --e2: 0 4px 10px rgba(20, 10, 4, 0.2), 0 12px 24px rgba(20, 10, 4, 0.18);
-  --e3: 0 10px 20px rgba(20, 10, 4, 0.24), 0 28px 56px rgba(20, 10, 4, 0.3);
+  --e1: 0 1px 2px rgba(17, 17, 17, 0.16), 0 2px 6px rgba(17, 17, 17, 0.12);
+  --e2: 0 4px 10px rgba(17, 17, 17, 0.18), 0 12px 24px rgba(17, 17, 17, 0.16);
+  --e3: 0 10px 20px rgba(17, 17, 17, 0.2), 0 28px 56px rgba(17, 17, 17, 0.24);
 
   --gutter: clamp(20px, 5vw, 80px);
   --head: 64px;
@@ -47,7 +44,7 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: var(--ink-900);
+  background: var(--white);
 }
 
 body {
@@ -55,7 +52,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.65;
   letter-spacing: -0.01em;
-  color: var(--cream);
+  color: var(--ink);
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-text-size-adjust: 100%;
@@ -106,7 +103,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--fg, var(--ink));
   outline-offset: 3px;
   border-radius: var(--radius-s);
 }
@@ -128,41 +125,29 @@ h3.display {
 }
 
 /* 톤 */
-.tone-dark {
-  --bg: var(--ink-900);
-  --fg: var(--cream);
-  --accent: var(--yellow);
-  --soft: var(--cream-dim);
-}
-.tone-brown {
-  --bg: var(--ink-800);
-  --fg: var(--cream);
-  --accent: var(--yellow);
-  --soft: var(--cream-dim);
-}
 .tone-yellow {
   --bg: var(--yellow);
-  --fg: var(--ink-800);
-  --accent: var(--ink-800);
-  --soft: #5a3a1e;
+  --fg: var(--ink);
+  --accent: var(--ink);
+  --soft: var(--ink);
 }
 .tone-blue {
   --bg: var(--blue);
-  --fg: var(--cream);
+  --fg: var(--white);
   --accent: var(--yellow);
-  --soft: #d4e0f5;
+  --soft: var(--white);
+}
+.tone-white {
+  --bg: var(--white);
+  --fg: var(--ink);
+  --accent: var(--blue);
+  --soft: #333333;
 }
 .tone-red {
   --bg: var(--red);
-  --fg: var(--cream);
-  --accent: var(--yellow);
-  --soft: #f6d7d2;
-}
-.tone-cream {
-  --bg: var(--cream);
-  --fg: var(--ink-800);
-  --accent: var(--red);
-  --soft: #6b4a33;
+  --fg: var(--ink);
+  --accent: var(--ink);
+  --soft: var(--ink);
 }
 
 /* 머리글 */
@@ -191,9 +176,13 @@ h3.display {
   color: var(--accent);
 }
 
+.tone-white .logo {
+  color: var(--blue);
+}
+
 .tone-yellow .logo,
-.tone-cream .logo {
-  color: var(--ink-800);
+.tone-red .logo {
+  color: var(--ink);
 }
 
 .bar-right {
@@ -204,8 +193,7 @@ h3.display {
 
 .count {
   font-size: var(--fs-small);
-  font-weight: 500;
-  opacity: 0.8;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -283,8 +271,8 @@ h3.display {
   display: none;
   place-items: center;
   border-radius: 14px;
-  background: rgba(30, 18, 12, 0.72);
-  color: var(--cream);
+  background: var(--ink);
+  color: var(--white);
   box-shadow: var(--e2);
   backdrop-filter: blur(6px);
 }
@@ -295,7 +283,7 @@ h3.display {
 }
 
 .nav:hover {
-  background: rgba(30, 18, 12, 0.9);
+  background: #000;
 }
 
 .nav-prev {
@@ -332,7 +320,10 @@ h3.display {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(20, 10, 4, 0.95);
+  background: var(--blue);
+  --fg: var(--white);
+  --accent: var(--yellow);
+  --soft: var(--white);
   display: grid;
   place-items: center;
   padding: var(--gutter);
@@ -346,8 +337,8 @@ h3.display {
   position: fixed;
   top: 14px;
   right: var(--gutter);
-  background: var(--cream);
-  color: var(--ink-800);
+  background: var(--white);
+  color: var(--blue);
 }
 
 .toc ol {
@@ -362,19 +353,19 @@ h3.display {
   gap: var(--gap-3);
   padding: 8px 0;
   font-size: clamp(1.8rem, 5vw, 3rem);
-  color: var(--cream);
+  color: var(--white);
   text-align: left;
 }
 
 .toc li button span {
   font-size: 1rem;
-  color: var(--yellow);
+  color: var(--accent);
   font-family: var(--f-body);
   min-width: 2ch;
 }
 
 .toc li button:hover {
-  color: var(--yellow);
+  color: var(--accent);
 }
 
 /* 공통 조각 */
@@ -429,7 +420,7 @@ img.shot {
 .cover h1 {
   font-size: var(--fs-h1);
   line-height: 1.02;
-  color: var(--yellow);
+  color: var(--accent);
   margin: 0;
 }
 
@@ -441,7 +432,7 @@ img.shot {
 
 .cover-sub {
   margin-top: var(--gap-1);
-  color: var(--cream-dim);
+  color: var(--soft);
 }
 
 .cover-art {
@@ -465,7 +456,7 @@ img.shot {
 .cv {
   position: absolute;
   height: auto;
-  filter: drop-shadow(0 12px 16px rgba(20, 10, 4, 0.4));
+  filter: drop-shadow(0 12px 16px rgba(17, 17, 17, 0.28));
 }
 
 .cv-blue {
@@ -486,20 +477,10 @@ img.shot {
   width: 58%;
 }
 
-.cover-hint {
-  color: var(--cream-dim);
-  font-size: var(--fs-small);
-}
-
 @media (min-width: 900px) {
   .cover {
     grid-template-columns: 0.85fr 1.15fr;
     gap: var(--gap-4);
-  }
-  .cover-hint {
-    position: absolute;
-    left: 0;
-    bottom: 0;
   }
 }
 
@@ -582,7 +563,8 @@ img.shot {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  background: var(--ink-900);
+  background: var(--white);
+  color: var(--ink);
 }
 
 .masks-title {
@@ -603,13 +585,16 @@ img.shot {
 }
 
 .mask-basic {
-  background: var(--ink-600);
+  background: var(--pale);
+  color: var(--ink);
 }
 .mask-blue {
   background: var(--blue);
+  color: var(--white);
 }
 .mask-red {
   background: var(--red);
+  color: var(--ink);
 }
 
 .mask .pic {
@@ -619,7 +604,7 @@ img.shot {
   margin-inline: auto;
   align-self: end;
   object-fit: contain;
-  filter: drop-shadow(0 12px 16px rgba(20, 10, 4, 0.4));
+  filter: drop-shadow(0 12px 16px rgba(17, 17, 17, 0.28));
 }
 
 .mask h3 {
@@ -628,18 +613,21 @@ img.shot {
 
 .mask-when {
   font-weight: 600;
-  color: var(--yellow);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
-.mask-blue .mask-when,
+.mask-blue .mask-when {
+  color: var(--yellow);
+}
+
 .mask-red .mask-when {
-  color: var(--cream);
+  color: var(--ink);
 }
 
 .masks-note {
   padding: var(--gap-3) var(--gutter) calc(var(--foot) - 8px);
-  color: var(--cream-dim);
+  color: var(--soft);
   font-size: clamp(0.95rem, 1.2vw, 1.15rem);
 }
 
@@ -710,13 +698,13 @@ blockquote p {
   font-family: var(--f-display);
   font-size: clamp(1.6rem, 3vw, 2.6rem);
   line-height: 1.3;
-  color: var(--yellow);
+  color: var(--accent);
   text-wrap: balance;
 }
 
 blockquote footer {
   margin-top: 8px;
-  color: var(--cream-dim);
+  color: var(--soft);
   font-size: var(--fs-small);
 }
 
@@ -760,7 +748,6 @@ blockquote footer {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(20, 10, 4, 0.82), rgba(20, 10, 4, 0.05) 60%);
 }
 
 .scene-text {
@@ -770,7 +757,7 @@ blockquote footer {
 }
 
 .scene-text p {
-  color: var(--yellow);
+  color: var(--accent);
   font-weight: 600;
   margin-top: 4px;
 }
@@ -780,7 +767,7 @@ blockquote footer {
   z-index: 2;
   left: var(--gutter);
   bottom: calc(var(--foot) - 8px);
-  color: var(--cream);
+  color: var(--fg);
   font-size: var(--fs-small);
   right: var(--gutter);
 }
@@ -855,7 +842,7 @@ blockquote footer {
 
 .flow-step h3 {
   margin-block: var(--gap-3) var(--gap-1);
-  color: var(--yellow);
+  color: var(--accent);
 }
 
 @media (min-width: 900px) {
@@ -956,7 +943,7 @@ blockquote footer {
 
 .ledger dt {
   font-size: 1.3rem;
-  color: var(--yellow);
+  color: var(--accent);
 }
 
 .ledger dd {
@@ -968,7 +955,7 @@ blockquote footer {
 }
 
 .ledger dd span {
-  color: var(--cream-dim);
+  color: var(--soft);
 }
 
 .note {
@@ -979,13 +966,13 @@ blockquote footer {
 
 .note2 {
   max-width: 44em;
-  color: var(--cream-dim);
+  color: var(--soft);
 }
 
 .biz-art {
   width: min(100%, 380px);
   justify-self: center;
-  filter: drop-shadow(0 14px 22px rgba(20, 10, 4, 0.45));
+  filter: drop-shadow(0 14px 22px rgba(17, 17, 17, 0.28));
 }
 
 @media (min-width: 700px) {
@@ -1020,7 +1007,7 @@ blockquote footer {
 }
 
 .partner-cols h3 {
-  color: var(--yellow);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
@@ -1048,16 +1035,16 @@ blockquote footer {
 }
 
 .growth-grid h3 {
-  color: var(--yellow);
+  color: var(--accent);
 }
 
 .growth-grid .role {
   margin-block: 2px var(--gap-2);
-  color: var(--cream);
+  color: var(--fg);
 }
 
 .growth-grid .lines {
-  color: var(--cream-dim);
+  color: var(--soft);
 }
 
 .growth-notes {
@@ -1128,7 +1115,7 @@ blockquote footer {
 
 .rec-date {
   font-size: clamp(1.6rem, 2.8vw, 2.6rem);
-  color: var(--yellow);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
@@ -1185,18 +1172,16 @@ blockquote footer {
   gap: 4px var(--gap-3);
   font-size: var(--fs-small);
   font-weight: 500;
-  color: var(--cream-dim);
+  color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
 
-.recbar li {
-  opacity: 0.6;
-}
-
 .recbar li.on {
-  opacity: 1;
-  color: var(--yellow);
+  color: var(--accent);
   font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
 }
 
 @media (min-width: 900px) {
@@ -1247,7 +1232,7 @@ blockquote footer {
 
 .finale-trio .pic {
   height: min(34dvh, 320px);
-  filter: drop-shadow(0 12px 16px rgba(43, 26, 18, 0.35));
+  filter: drop-shadow(0 12px 16px rgba(17, 17, 17, 0.25));
 }
 
 .finale-foot {
@@ -1269,4 +1254,16 @@ blockquote footer {
   .progress span {
     transition: none;
   }
+}
+
+/* 사진 위 글자 */
+.scene::after {
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.82), rgba(17, 17, 17, 0.04) 62%);
+}
+.scene-text,
+.scenes-note {
+  color: var(--white);
+}
+.scene-text p {
+  color: var(--yellow);
 }

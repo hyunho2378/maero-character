@@ -82,7 +82,6 @@ function Cover() {
         <Pic s="img/maero_red.webp" w={900} h={857} alt="빨간 가면을 쓴 레드 마에로와 삐삐로" c="cv cv-red" />
         <Pic s="img/maero_basic.webp" w={900} h={708} alt="꽃을 든 기본 마에로와 삐삐로" c="cv cv-basic" />
       </div>
-      <p className="cover-hint">옆으로 넘기기</p>
     </div>
   );
 }
@@ -150,7 +149,7 @@ function Masks() {
 }
 
 function Design() {
-  const colors = [["#F2705A", "코랄"], ["#FF7373", "분홍"], ["#FFFC9C", "연노랑"], ["#FFFFFF", "흰색"], ["#000000", "검정"]];
+  const colors = [["#F4C418", "노랑"], ["#3172D8", "파랑"], ["#FF7373", "빨강"], ["#FFFB9C", "연노랑"]];
   return (
     <div className="design">
       <h2 className="display">어느 각도에서도 같은 캐릭터</h2>
@@ -483,22 +482,22 @@ function Finale() {
 }
 
 export const slides = [
-  { id: "cover", group: "표지", tone: "dark", node: <Cover /> },
+  { id: "cover", group: "표지", tone: "blue", node: <Cover /> },
   { id: "maero", group: "소개", tone: "yellow", node: <Maero /> },
   { id: "pipiro", group: "소개", tone: "blue", node: <Pipiro /> },
-  { id: "masks", group: "가면", tone: "dark", bleed: true, node: <Masks /> },
-  { id: "design", group: "가면", tone: "cream", node: <Design /> },
-  { id: "problem", group: "문제와 조사", tone: "brown", node: <Problem /> },
-  { id: "scenes", group: "문제와 조사", tone: "dark", bleed: true, node: <Scenes /> },
+  { id: "masks", group: "가면", tone: "white", bleed: true, node: <Masks /> },
+  { id: "design", group: "가면", tone: "yellow", node: <Design /> },
+  { id: "problem", group: "문제와 조사", tone: "white", node: <Problem /> },
+  { id: "scenes", group: "문제와 조사", tone: "white", bleed: true, node: <Scenes /> },
   { id: "research", group: "문제와 조사", tone: "blue", node: <Research /> },
-  { id: "flow", group: "축제 전과 중과 후", tone: "brown", node: <Flow /> },
-  { id: "goods1", group: "굿즈와 수익", tone: "cream", node: <Goods1 /> },
-  { id: "goods2", group: "굿즈와 수익", tone: "cream", node: <Goods2 /> },
-  { id: "biz", group: "굿즈와 수익", tone: "dark", node: <Business /> },
+  { id: "flow", group: "축제 전과 중과 후", tone: "white", node: <Flow /> },
+  { id: "goods1", group: "굿즈와 수익", tone: "yellow", node: <Goods1 /> },
+  { id: "goods2", group: "굿즈와 수익", tone: "white", node: <Goods2 /> },
+  { id: "biz", group: "굿즈와 수익", tone: "blue", node: <Business /> },
   { id: "partner", group: "협업과 성장", tone: "red", node: <Partner /> },
-  { id: "growth", group: "협업과 성장", tone: "brown", node: <Growth /> },
+  { id: "growth", group: "협업과 성장", tone: "white", node: <Growth /> },
   { id: "rec", group: "활동 기록", tone: "yellow", node: <RecIntro /> },
-  ...recSlides.map((node, i) => ({ id: `rec${i}`, group: "활동 기록", tone: i % 2 ? "dark" : "brown", node })),
-  { id: "survey", group: "활동 기록", tone: "dark", node: <Survey /> },
+  ...recSlides.map((node, i) => ({ id: `rec${i}`, group: "활동 기록", tone: i % 2 ? "blue" : "white", node })),
+  { id: "survey", group: "활동 기록", tone: "white", node: <Survey /> },
   { id: "finale", group: "마무리", tone: "yellow", node: <Finale /> }
 ];
