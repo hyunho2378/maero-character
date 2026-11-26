@@ -78,10 +78,6 @@ function Btn({ to, tone = "blue", children }) {
   );
 }
 
-function Panel({ tone, children, c = "" }) {
-  return <div className={`panel panel-${tone} ${c}`}>{children}</div>;
-}
-
 function PageTop({ tone, title, lines }) {
   return (
     <section className={`top tone-${tone}`}>
@@ -95,22 +91,49 @@ function PageTop({ tone, title, lines }) {
   );
 }
 
+/* 홈 첫 소개 */
+function Proof() {
+  const items = [
+    ["os_analytics", "shot", "관객 조사", "전국 소비자 패널 603명과 현장 관객 77명", "패널 응답 분석 화면"],
+    ["key03", "photo", "시제품", "조사용 시제품 410개 제작", "자유형 키링 시제품"],
+    ["agree_pair", "shot", "사무국 협약", "축제 사무국과 권리 확인 협약 날인", "권리 확인 협약서"],
+    ["copyright_done", "shot", "저작권과 상표", "저작권 4건 등록과 상표 5건 출원", "저작권 등록 완료 화면"],
+    ["booth_1118", "photo", "전공박람회", "부스 두 곳에서 관객 설문 77명", "전공박람회 창업지원본부 부스"],
+    ["seongsu_display", "photo", "현장 조사", "성수 팝업과 세종대 졸업전시 조사", "성수 팝업 굿즈 진열대"]
+  ];
+  return (
+    <Band c="proof">
+      <Reveal>
+        <h2 className="display big">춘천마임축제 관객 캐릭터 IP</h2>
+        <p className="lead">관객이 기억하는 축제 장면으로 캐릭터를 설계하고 굿즈와 지역 협업으로 잇는 로컬 캐릭터 브랜딩</p>
+        <p className="lead strong">6주 동안 해낸 일</p>
+      </Reveal>
+      <div className="proof-grid">
+        {items.map(([img, kind, t, l, alt]) => (
+          <Reveal key={t}>
+            <Pic n={img} alt={alt} c={`proof-img ${kind}`} />
+            <h3 className="display">{t}</h3>
+            <p>{l}</p>
+          </Reveal>
+        ))}
+      </div>
+      <div className="btns">
+        <Btn to="/news">기록 보기</Btn>
+      </div>
+    </Band>
+  );
+}
+
 /* 홈 */
 function Home() {
-  const news = [
-    ["11. 18.", "한림대 전공박람회", "booth_1118", "전공박람회 창업지원본부 부스"],
-    ["11. 16.", "권리 확인 협약 날인", "agree_pair", "축제 사무국과 날인한 협약서"],
-    ["11. 11.", "저작권 4건 등록", "copyright_done", "저작권 등록 완료 화면"]
-  ];
   return (
     <>
       <section className="hero tone-yellow">
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <h1 className="display">
-              축제에 처음 온
-              <br />
-              관객을 닮은 캐릭터
+            <h1 className="display two-lines">
+              <span>축제에 처음 온</span>
+              <span>관객을 닮은 캐릭터</span>
             </h1>
             <p>춘천마임축제 관객 캐릭터 마에로와 삐삐로</p>
             <div className="btns">
@@ -129,26 +152,24 @@ function Home() {
         </div>
       </section>
 
-      <Band>
+      <Proof />
+
+      <Band tone="pale">
         <Reveal className="center">
           <h2 className="display big">말하지 않는 마임맨과
             <br />마음을 대신 외치는 앵무새</h2>
         </Reveal>
-        <div className="duo">
+        <div className="figs two">
           <Reveal>
-            <a className="card" href="#/character/maero">
-              <Panel tone="pale">
-                <Pic n="only_maero_basic" alt="꽃을 든 기본 마에로" c="card-img" />
-              </Panel>
+            <a className="fig" href="#/character/maero">
+              <Pic n="only_maero_basic" alt="꽃을 든 기본 마에로" c="fig-img" />
               <h3 className="display">마에로</h3>
               <p>낯을 가리고 조용하지만 배려심 깊은 마임맨</p>
             </a>
           </Reveal>
           <Reveal>
-            <a className="card" href="#/character/pipiro">
-              <Panel tone="blue">
-                <Pic n="only_pipiro_basic" alt="삐삐로" c="card-img" />
-              </Panel>
+            <a className="fig" href="#/character/pipiro">
+              <Pic n="only_pipiro_basic" alt="삐삐로" c="fig-img small" />
               <h3 className="display">삐삐로</h3>
               <p>마에로가 망설일 때 먼저 길을 여는 노란 앵무새</p>
             </a>
@@ -174,17 +195,15 @@ function Home() {
           <h2 className="display big">물을 지나면 파란 가면
             <br />불 앞에서 빨간 가면</h2>
         </Reveal>
-        <div className="trio">
+        <div className="figs three">
           {[
-            ["maero", "pale", "only_maero_basic", "기본 마에로", "축제 입장"],
-            ["blue", "blue", "only_maero_blue", "블루 마에로", "개막 아!水라장"],
-            ["red", "red", "only_maero_red", "레드 마에로", "폐막 도깨비난장"]
-          ].map(([to, tone, img, name, when]) => (
+            ["maero", "only_maero_basic", "기본 마에로", "축제 입장"],
+            ["blue", "only_maero_blue", "블루 마에로", "개막 아!水라장"],
+            ["red", "only_maero_red", "레드 마에로", "폐막 도깨비난장"]
+          ].map(([to, img, name, when]) => (
             <Reveal key={to}>
-              <a className="card" href={`#/character/${to}`}>
-                <Panel tone={tone}>
-                  <Pic n={img} alt={name} c="card-img" />
-                </Panel>
+              <a className="fig" href={`#/character/${to}`}>
+                <Pic n={img} alt={name} c="fig-img" />
                 <h3 className="display">{name}</h3>
                 <p>{when}</p>
               </a>
@@ -209,25 +228,6 @@ function Home() {
         media={<Pic n="booth_1118" alt="전공박람회 창업지원본부 부스" c="photo" />}
       />
 
-      <Band tone="blue">
-        <Reveal className="center">
-          <h2 className="display big">6주 동안의 기록</h2>
-        </Reveal>
-        <div className="trio news-cards">
-          {news.map(([d, t, img, alt]) => (
-            <Reveal key={t}>
-              <a className="news-card" href="#/news">
-                <Pic n={img} alt={alt} c="photo" />
-                <p className="date display">{d}</p>
-                <h3 className="display">{t}</h3>
-              </a>
-            </Reveal>
-          ))}
-        </div>
-        <div className="center btns-center">
-          <Btn to="/news" tone="yellow">기록 보기</Btn>
-        </div>
-      </Band>
     </>
   );
 }
@@ -250,26 +250,24 @@ function CharIndex() {
   return (
     <>
       <PageTop tone="white" title="캐릭터" lines={["말하지 않는 마임맨 마에로와", "그 마음을 대신 외치는 삐삐로"]} />
-      <Band c="rows">
-        {rows.map(([to, name, tone, img, lines], i) => (
-          <Reveal key={to} className={`row ${i % 2 ? "rev" : ""}`}>
+      {rows.map(([to, name, tone, img, lines], i) => (
+        <Band key={to} tone={tone} c="rowband">
+          <Reveal className={`row ${i % 2 ? "rev" : ""}`}>
             <div className="row-text">
               <h2 className="display">{name}</h2>
               {lines.map((l) => (
                 <p key={l}>{l}</p>
               ))}
               <div className="btns">
-                <Btn to={`/character/${to}`}>자세히</Btn>
+                <Btn to={`/character/${to}`} tone={tone === "blue" ? "yellow" : "blue"}>자세히</Btn>
               </div>
             </div>
             <a href={`#/character/${to}`} aria-label={`${name} 자세히`}>
-              <Panel tone={tone} c="tall">
-                <Pic n={img} alt={name} c="card-img" />
-              </Panel>
+              <Pic n={img} alt={name} c="row-img" />
             </a>
           </Reveal>
-        ))}
-      </Band>
+        </Band>
+      ))}
       <Band tone="yellow">
         <Reveal>
           <h2 className="display big">어느 각도에서도 같은 캐릭터</h2>
@@ -456,8 +454,8 @@ function Pipiro() {
         lines={["물놀이 앞에서 파란 가면을 건넴", "불 앞에서 빨간 가면을 건넴"]}
         media={
           <div className="pair small">
-            <Panel tone="blue"><Pic n="only_pipiro_blue" alt="파란 가방을 멘 삐삐로" c="card-img" /></Panel>
-            <Panel tone="red"><Pic n="only_pipiro_red" alt="빨간 가방을 멘 삐삐로" c="card-img" /></Panel>
+            <Pic n="only_pipiro_blue" alt="파란 가방을 멘 삐삐로" c="photo contain" />
+            <Pic n="only_pipiro_red" alt="빨간 가방을 멘 삐삐로" c="photo contain" />
           </div>
         }
       />

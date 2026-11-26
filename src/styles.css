@@ -20,9 +20,9 @@
   --g1: 8px;
   --g2: 16px;
   --g3: 24px;
-  --g4: 40px;
-  --g5: 64px;
-  --sec: clamp(64px, 9vw, 128px);
+  --g4: 32px;
+  --g5: 44px;
+  --sec: clamp(32px, 4.6vw, 64px);
 
   --f-display: "Do Hyeon", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -108,6 +108,11 @@ a {
   color: var(--white);
   --accent: var(--yellow);
 }
+.tone-pale {
+  background: var(--pale);
+  color: var(--ink);
+  --accent: var(--blue);
+}
 .tone-red {
   background: var(--red);
   color: var(--ink);
@@ -179,7 +184,7 @@ a {
 .foot {
   background: var(--blue);
   color: var(--white);
-  padding-block: var(--g5);
+  padding-block: var(--g4);
   font-size: 0.9375rem;
   line-height: 1.7;
 }
@@ -220,12 +225,13 @@ a {
 }
 
 .photo {
-  border-radius: var(--radius-m);
-  box-shadow: var(--e2);
+  border-radius: var(--radius-s);
+  box-shadow: var(--e1);
 }
 
 .photo.contain {
   box-shadow: none;
+  border-radius: 0;
   max-height: 60dvh;
   width: auto;
   margin-inline: auto;
@@ -239,8 +245,8 @@ a {
 }
 
 .shot {
-  border-radius: var(--radius-m);
-  box-shadow: var(--e3);
+  border-radius: var(--radius-s);
+  box-shadow: var(--e2);
   background: var(--white);
 }
 
@@ -248,7 +254,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: var(--g2);
-  margin-top: var(--g4);
+  margin-top: var(--g3);
 }
 
 .btn {
@@ -375,81 +381,115 @@ h3.display {
   max-height: 38dvh;
 }
 
-/* 패널과 카드 */
-.panel {
-  border-radius: var(--radius-m);
-  box-shadow: var(--e1);
+/* 큰 이미지와 이름 */
+.figs {
   display: grid;
-  place-items: end center;
-  padding: var(--g4) var(--g3) 0;
-  min-height: clamp(260px, 30vw, 420px);
+  gap: var(--g4);
+  margin-top: var(--g4);
+  align-items: end;
 }
 
-.panel-pale {
-  background: var(--pale);
-}
-.panel-blue {
-  background: var(--blue);
-}
-.panel-red {
-  background: var(--red);
-}
-.panel-yellow {
-  background: var(--yellow);
-}
-
-.panel.tall {
-  min-height: clamp(300px, 36vw, 520px);
-}
-
-.card-img {
-  width: auto;
-  max-width: 100%;
-  max-height: clamp(220px, 28vw, 380px);
-  object-fit: contain;
-}
-
-.tall .card-img {
-  max-height: clamp(260px, 34vw, 480px);
-}
-
-.card {
+.fig {
   display: block;
 }
 
-.card h3 {
+.fig-img {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(220px, 30vw, 400px);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.fig-img.small {
+  max-height: clamp(150px, 20vw, 270px);
+}
+
+.fig h3 {
   margin-top: var(--g3);
+  text-align: center;
 }
 
-.card p {
-  margin-top: 4px;
+.fig p {
+  text-align: center;
+  margin-top: 2px;
 }
 
-.card:hover h3 {
+.fig:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
 
-.duo,
 .trio {
   display: grid;
   gap: var(--g4);
-  margin-top: var(--g5);
+  margin-top: var(--g4);
 }
 
 @media (min-width: 760px) {
-  .duo {
+  .figs.two {
     grid-template-columns: 1fr 1fr;
   }
+  .figs.three,
   .trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 첫 소개 */
+.proof .lead.strong {
+  margin-top: var(--g3);
+  color: var(--blue);
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.proof-grid {
+  display: grid;
+  gap: var(--g4) var(--g3);
+  margin-top: var(--g3);
+}
+
+.proof-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+  box-shadow: var(--e1);
+}
+
+.proof-img.shot {
+  object-fit: contain;
+  background: var(--white);
+  box-shadow: var(--e2);
+}
+
+.proof-grid h3 {
+  margin-top: var(--g2);
+  color: var(--blue);
+}
+
+.proof-grid p {
+  margin-top: 2px;
+}
+
+@media (min-width: 560px) {
+  .proof-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .proof-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
 /* 홈 */
 .hero {
-  padding-block: clamp(40px, 6vw, 88px);
+  padding-block: clamp(28px, 4vw, 56px);
   overflow: hidden;
 }
 
@@ -460,8 +500,13 @@ h3.display {
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-  line-height: 1.12;
+  font-size: clamp(2rem, 4.4vw, 4.4rem);
+  line-height: 1.16;
+}
+
+.two-lines span {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero-copy p {
@@ -513,11 +558,11 @@ h3.display {
 
 @media (min-width: 900px) {
   .hero-in {
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: 1.2fr 1fr;
   }
 }
 
-.pair .photo {
+.pair .photo:not(.contain) {
   height: 100%;
   object-fit: cover;
   aspect-ratio: 3 / 4;
@@ -546,7 +591,7 @@ h3.display {
 
 /* 캐릭터 목록 */
 .top {
-  padding-block: clamp(48px, 7vw, 96px) clamp(24px, 4vw, 48px);
+  padding-block: clamp(28px, 4vw, 52px) clamp(16px, 2.4vw, 28px);
 }
 
 .top h1 {
@@ -565,21 +610,29 @@ h3.display {
 
 .tone-yellow.top,
 .tone-blue.top {
-  padding-bottom: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(28px, 4vw, 52px);
 }
 
-.rows .row {
+.row {
   display: grid;
   gap: var(--g4);
   align-items: center;
 }
 
-.rows .row + .row {
-  margin-top: var(--g5);
+.row-img {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(240px, 30vw, 420px);
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 .row-text h2 {
   font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+}
+
+.rowband {
+  padding-block: clamp(24px, 3.2vw, 44px);
 }
 
 .row-text p {
@@ -594,11 +647,11 @@ h3.display {
 }
 
 @media (min-width: 860px) {
-  .rows .row {
+  .row {
     grid-template-columns: 0.8fr 1.2fr;
     gap: var(--g5);
   }
-  .rows .row.rev .row-text {
+  .row.rev .row-text {
     order: 2;
   }
 }
@@ -660,7 +713,7 @@ h3.display {
 }
 
 .chero {
-  padding-block: clamp(32px, 5vw, 72px);
+  padding-block: clamp(24px, 3.4vw, 44px);
   overflow: hidden;
 }
 
@@ -717,7 +770,7 @@ h3.display {
 }
 
 .charnav {
-  padding-block: var(--g5);
+  padding-block: var(--g4);
 }
 
 .charnav a {
@@ -733,7 +786,7 @@ h3.display {
 /* 이야기 */
 .photo-hero {
   position: relative;
-  min-height: clamp(420px, 70dvh, 680px);
+  min-height: clamp(340px, 56dvh, 520px);
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -758,7 +811,7 @@ h3.display {
 .ph-copy {
   position: relative;
   z-index: 1;
-  padding-block: var(--g5);
+  padding-block: var(--g4);
 }
 
 .ph-copy h1 {
