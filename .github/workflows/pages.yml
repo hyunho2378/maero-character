@@ -26,8 +26,6 @@ jobs:
       - run: npm ci
       - run: npm run test
       - run: npx vite build --minify false
-        env:
-          VITE_ENDPOINT: https://maero-survey-api.onrender.com/api/responses
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
