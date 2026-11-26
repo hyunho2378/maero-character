@@ -12,6 +12,7 @@ function walk(dir) {
 
 const sources = walk("src").map((file) => [file, readFileSync(file, "utf8")]);
 const workflow = readFileSync(".github/workflows/pages.yml", "utf8");
+const viewFiles = ["src/pages.jsx", "src/App.jsx"];
 
 test("설문 서버 주소와 전송 코드가 없다", () => {
   const banned = [/VITE_ENDPOINT/, /onrender\.com/, /script\.google\.com/, /api\/responses/, /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/];
@@ -24,16 +25,20 @@ test("설문 서버 주소와 전송 코드가 없다", () => {
 });
 
 test("화면 글에 금지 문자가 없다", () => {
-  const text = readFileSync("src/slides.jsx", "utf8");
-  assert.doesNotMatch(text, /[—–·•]/u);
-  assert.doesNotMatch(text, /\p{Extended_Pictographic}/u);
-  assert.doesNotMatch(text, /것[ ."',\])<]/);
-  assert.doesNotMatch(text, /합니다/);
+  for (const f of viewFiles) {
+    const text = readFileSync(f, "utf8");
+    assert.doesNotMatch(text, /[—–·•]/u, f);
+    assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, f);
+    assert.doesNotMatch(text, /것[ ."',\])<]/, f);
+    assert.doesNotMatch(text, /합니다/, f);
+  }
 });
 
 test("화면 글에 쉼표가 없다 (숫자 안 쉼표만 허용)", () => {
-  const text = readFileSync("src/slides.jsx", "utf8");
-  const segments = text.match(/"[^"\n]*[가-힣][^"\n]*"|>[^<>{}\n]*[가-힣][^<>{}\n]*<|'[^'\n]*[가-힣][^'\n]*'/g) || [];
-  const bad = segments.filter((s) => /(?<!\d),|,(?!\d)/.test(s));
-  assert.deepEqual(bad, []);
+  for (const f of viewFiles) {
+    const text = readFileSync(f, "utf8");
+    const segments = text.match(/"[^"\n]*[가-힣][^"\n]*"|>[^<>{}\n]*[가-힣][^<>{}\n]*<|'[^'\n]*[가-힣][^'\n]*'/g) || [];
+    const bad = segments.filter((s) => /(?<!\d),|,(?!\d)/.test(s));
+    assert.deepEqual(bad, [], f);
+  }
 });
