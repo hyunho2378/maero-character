@@ -7,7 +7,7 @@
   - `#/` 홈
   - `#/character` 캐릭터 목록과 `#/character/maero` `#/character/blue` `#/character/red` `#/character/pipiro` 상세
   - `#/story` 이야기 `#/goods` 굿즈 `#/together` 함께하기 `#/news` 기록
-- 글과 화면: `src/pages.jsx` 길 찾기와 머리글 바닥글: `src/App.jsx` 스타일: `src/styles.css` 이미지 목록: `src/images.js`
+- 글과 화면: `src/pages.jsx` (구간 머리 영문 라벨과 두 줄 제목과 전환 띠와 차트와 단계 구성) 길 찾기와 머리글 바닥글: `src/App.jsx` 스타일: `src/styles.css` 이미지 목록: `src/images.js`
 - 색: 노랑 #F4C418 파랑 #3172D8 빨강 #FF7373 연노랑 #FFFB9C 검정 #111 흰색 바탕
 - 서체: 제목 Do Hyeon 본문 IBM Plex Sans KR(`@fontsource` 패키지로 포함)
 - 이미지: `public/img` `public/photos` `public/shots` 모두 webp. 새 이미지를 넣으면 `src/images.js`에 경로와 크기를 추가
