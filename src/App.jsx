@@ -1,395 +1,182 @@
-import {
-  asset,
-  nav,
-  hero,
-  intro,
-  masks,
-  problem,
-  research,
-  flow,
-  goods,
-  business,
-  partner,
-  growth,
-  record,
-  footer
-} from "./content.js";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { asset, slides } from "./slides.jsx";
 
-function Img({ src, w, h, alt, lazy = true, className }) {
-  return (
-    <img
-      className={className}
-      src={asset(src)}
-      width={w}
-      height={h}
-      alt={alt}
-      loading={lazy ? "lazy" : "eager"}
-      decoding="async"
-    />
-  );
-}
+const pad = (n) => String(n).padStart(2, "0");
 
-function Cite({ children }) {
-  if (!children) return null;
-  return <p className="cite">{children}</p>;
-}
-
-function Header() {
-  return (
-    <header className="header">
-      <div className="wrap header-row">
-        <a className="logo" href="#top">
-          <img src={asset("img/favicon.png")} width="32" height="32" alt="" />
-          <span>마에로와 삐삐로</span>
-        </a>
-        <nav className="nav" aria-label="구역 이동">
-          {nav.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="hero" id="top">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <h1>{hero.title}</h1>
-          <p className="hero-lead">{hero.lead}</p>
-          <p className="hero-tag">{hero.tag}</p>
-        </div>
-        <div className="hero-art">
-          <div className="stage" aria-hidden="true" />
-          <Img
-            className="hero-img"
-            src="img/maero_basic.png"
-            w={900}
-            h={708}
-            alt="꽃을 든 마에로와 곁에 선 삐삐로"
-            lazy={false}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Intro() {
-  return (
-    <section className="band band-yellow" id="intro">
-      <div className="wrap intro-grid">
-        <div className="intro-art">
-          <Img src="img/maero_v3.png" w={746} h={900} alt="붓과 팔레트를 든 마에로와 머리 위의 삐삐로" />
-          <p className="credit">{intro.credit}</p>
-        </div>
-        <div className="intro-copy">
-          <h2>{intro.title}</h2>
-          <div className="duo">
-            {[intro.maero, intro.pipiro].map((c) => (
-              <div key={c.name}>
-                <h3>{c.name}</h3>
-                <ul>
-                  {c.lines.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="lead-line">{intro.close}</p>
-          <Cite>{intro.cite}</Cite>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Masks() {
-  return (
-    <section className="masks" id="masks">
-      <div className="wrap masks-head">
-        <h2>{masks.title}</h2>
-      </div>
-      <div className="mask-strip">
-        {masks.items.map((m) => (
-          <article key={m.key} className={`mask mask-${m.key}`}>
-            <Img src={m.img} w={m.w} h={m.h} alt={m.alt} />
-            <div className="mask-text">
-              <h3>{m.name}</h3>
-              <p className="mask-when">{m.when}</p>
-              <p>{m.text}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div className="wrap masks-foot">
-        <p className="lead-line">{masks.close}</p>
-        <div className="colors">
-          {masks.colors.map(([hex, name]) => (
-            <div key={hex} className="swatch">
-              <span style={{ background: hex }} />
-              <b>{name}</b>
-              <i>{hex}</i>
-            </div>
-          ))}
-        </div>
-        <p className="swatch-note">{masks.colorCite}</p>
-        <Cite>{masks.cite}</Cite>
-      </div>
-    </section>
-  );
-}
-
-function Problem() {
-  return (
-    <section className="block" id="problem">
-      <div className="wrap problem-grid">
-        <div className="problem-copy">
-          <h2>{problem.title}</h2>
-          <blockquote>
-            <p>{problem.quote}</p>
-            <footer>{problem.quoteBy}</footer>
-          </blockquote>
-          <ul className="facts">
-            {problem.facts.map((f) => (
-              <li key={f.text}>
-                <p>{f.text}</p>
-                <Cite>{f.cite}</Cite>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="problem-art">
-          <Img src={problem.img} w={problem.w} h={problem.h} alt={problem.alt} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Research() {
-  return (
-    <section className="band band-blue" id="research">
-      <div className="wrap research-grid">
-        <div>
-          <h2>{research.title}</h2>
-          <ul className="rows">
-            {research.rows.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-          <Cite>{research.cite}</Cite>
-        </div>
-        <figure className="photo">
-          <Img src={research.img} w={research.w} h={research.h} alt={research.alt} />
-          <figcaption>{research.caption}</figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-function Flow() {
-  return (
-    <section className="block block-soft" id="flow">
-      <div className="wrap">
-        <h2>{flow.title}</h2>
-        <div className="flow-grid">
-          {flow.steps.map((s) => (
-            <article key={s.label} className="flow-step">
-              <figure className="photo">
-                <Img src={s.img} w={s.w} h={s.h} alt={s.alt} />
-                <figcaption>{s.caption}</figcaption>
-              </figure>
-              <h3>{s.label}</h3>
-              <ul>
-                {s.lines.map((l) => (
-                  <li key={l}>{l}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <Cite>{flow.cite}</Cite>
-      </div>
-    </section>
-  );
-}
-
-function Goods() {
-  return (
-    <section className="band band-cream" id="goods">
-      <div className="wrap">
-        <h2>{goods.title}</h2>
-        <div className="goods-grid">
-          {goods.items.map((g) => (
-            <figure key={g.key} className={`good good-${g.key}`}>
-              <Img src={g.img} w={g.w} h={g.h} alt={g.alt} />
-              <figcaption>
-                <h3>{g.name}</h3>
-                {g.lines.map((l) => (
-                  <p key={l}>{l}</p>
-                ))}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p className="lead-line">{goods.close}</p>
-        <Cite>{goods.cite}</Cite>
-      </div>
-    </section>
-  );
-}
-
-function Business() {
-  return (
-    <section className="block" id="business">
-      <div className="wrap business-grid">
-        <div className="business-copy">
-          <h2>{business.title}</h2>
-          <dl className="ledger">
-            {business.rows.map(([a, b, c]) => (
-              <div key={a} className="ledger-row">
-                <dt>{a}</dt>
-                <dd>
-                  <b>{b}</b>
-                  <span>{c}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          {business.sums.map((s) => (
-            <p key={s} className="lead-line">
-              {s}
-            </p>
-          ))}
-          <Cite>{business.cite}</Cite>
-        </div>
-        <div className="business-art">
-          <Img src={business.img} w={business.w} h={business.h} alt={business.alt} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Partner() {
-  return (
-    <section className="band band-red" id="partner">
-      <div className="wrap">
-        <h2>{partner.title}</h2>
-        <div className="partner-grid">
-          {partner.cols.map((c) => (
-            <div key={c.name}>
-              <h3>{c.name}</h3>
-              <ul>
-                {c.lines.map((l) => (
-                  <li key={l}>{l}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <Cite>{partner.cite}</Cite>
-      </div>
-    </section>
-  );
-}
-
-function Growth() {
-  return (
-    <section className="block" id="growth">
-      <div className="wrap">
-        <h2>{growth.title}</h2>
-        <div className="growth-grid">
-          {growth.steps.map((s) => (
-            <div key={s.year} className="growth-step">
-              <h3>{s.year}</h3>
-              <p className="place">{s.place}</p>
-              <ul>
-                {s.lines.map((l) => (
-                  <li key={l}>{l}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <ul className="rows">
-          {growth.rows.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
-        <Cite>{growth.cite}</Cite>
-      </div>
-    </section>
-  );
-}
-
-function Record() {
-  return (
-    <section className="band band-yellow" id="record">
-      <div className="wrap record-grid">
-        <figure className="photo">
-          <Img src={record.img} w={record.w} h={record.h} alt={record.alt} />
-          <figcaption>{record.caption}</figcaption>
-        </figure>
-        <div>
-          <h2>{record.title}</h2>
-          <p className="lead-line">{record.lead}</p>
-          <ol className="timeline">
-            {record.timeline.map(([d, t]) => (
-              <li key={d}>
-                <time>{d}</time>
-                <span>{t}</span>
-              </li>
-            ))}
-          </ol>
-          <Cite>{record.cite}</Cite>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="wrap footer-row">
-        <img src={asset("img/maero_basic.png")} width="96" height="76" alt="" />
-        <div>
-          <p className="footer-name">{footer.name}</p>
-          <p>{footer.line}</p>
-          <p>{footer.rights}</p>
-          <p>{footer.source}</p>
-        </div>
-      </div>
-    </footer>
-  );
+function indexFromHash() {
+  const m = /^#s(\d+)$/.exec(window.location.hash);
+  const n = m ? Number(m[1]) - 1 : 0;
+  return Math.min(Math.max(n, 0), slides.length - 1);
 }
 
 export default function App() {
+  const deckRef = useRef(null);
+  const [cur, setCur] = useState(0);
+  const [toc, setToc] = useState(false);
+  const curRef = useRef(0);
+  const lockRef = useRef(0);
+
+  const go = useCallback((i, instant = false) => {
+    const deck = deckRef.current;
+    if (!deck) return;
+    const n = Math.min(Math.max(i, 0), slides.length - 1);
+    deck.scrollTo({ left: n * deck.clientWidth, behavior: instant ? "auto" : "smooth" });
+  }, []);
+
+  // 처음 열 때 해시 위치로 이동
+  useEffect(() => {
+    const first = indexFromHash();
+    const deck = deckRef.current;
+    deck.style.scrollSnapType = "none";
+    deck.scrollLeft = first * deck.clientWidth;
+    curRef.current = first;
+    setCur(first);
+    requestAnimationFrame(() => {
+      deck.style.scrollSnapType = "";
+    });
+  }, []);
+
+  // 스크롤 위치로 현재 장 계산
+  useEffect(() => {
+    const deck = deckRef.current;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const i = Math.round(deck.scrollLeft / deck.clientWidth);
+        if (i !== curRef.current) {
+          curRef.current = i;
+          setCur(i);
+          window.history.replaceState(null, "", `#s${i + 1}`);
+        }
+      });
+    };
+    deck.addEventListener("scroll", onScroll, { passive: true });
+    const onResize = () => go(curRef.current, true);
+    window.addEventListener("resize", onResize);
+    return () => {
+      deck.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [go]);
+
+  // 키보드와 휠
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") return setToc(false);
+      if (toc) return;
+      const k = e.key;
+      if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey)) {
+        e.preventDefault();
+        go(curRef.current + 1);
+      } else if (k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey)) {
+        e.preventDefault();
+        go(curRef.current - 1);
+      } else if (k === "Home") {
+        e.preventDefault();
+        go(0);
+      } else if (k === "End") {
+        e.preventDefault();
+        go(slides.length - 1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    const deck = deckRef.current;
+    const onWheel = (e) => {
+      if (toc) return;
+      const slide = e.target.closest?.(".slide");
+      const scrollable = slide && slide.scrollHeight > slide.clientHeight + 4;
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (horizontal) return;
+      if (scrollable) {
+        const atEnd = slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 2;
+        const atTop = slide.scrollTop <= 0;
+        if (!((e.deltaY > 0 && atEnd) || (e.deltaY < 0 && atTop))) return;
+      }
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lockRef.current < 650 || Math.abs(e.deltaY) < 8) return;
+      lockRef.current = now;
+      go(curRef.current + (e.deltaY > 0 ? 1 : -1));
+    };
+    deck.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      deck.removeEventListener("wheel", onWheel);
+    };
+  }, [go, toc]);
+
+  // 현재 장으로 넘어오면 안쪽 스크롤을 처음으로
+  useEffect(() => {
+    const el = deckRef.current?.children[cur];
+    if (el) el.scrollTop = 0;
+  }, [cur]);
+
+  const tone = slides[cur].tone;
+  const groups = [];
+  slides.forEach((s, i) => {
+    if (!groups.length || groups[groups.length - 1].label !== s.group) groups.push({ label: s.group, first: i });
+  });
+
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Intro />
-        <Masks />
-        <Problem />
-        <Research />
-        <Flow />
-        <Goods />
-        <Business />
-        <Partner />
-        <Growth />
-        <Record />
+    <div className={`app tone-${tone}`}>
+      <header className="bar">
+        <a className="logo display" href="#s1" onClick={(e) => { e.preventDefault(); go(0); }}>
+          <img src={asset("img/favicon.png")} width="30" height="30" alt="" />
+          마에로와 삐삐로
+        </a>
+        <div className="bar-right">
+          <span className="count" aria-live="polite">{pad(cur + 1)} / {pad(slides.length)}</span>
+          <button type="button" className="btn-toc" onClick={() => setToc(true)} aria-haspopup="dialog">
+            목차
+          </button>
+        </div>
+      </header>
+
+      <main className="deck" ref={deckRef} tabIndex={-1} aria-label="마에로와 삐삐로 장 넘기기">
+        {slides.map((s, i) => (
+          <section key={s.id} className={`slide tone-${s.tone}${s.bleed ? " bleed" : ""}`} aria-label={`${i + 1}번째 장`} aria-hidden={i !== cur} data-id={s.id}>
+            <div className="slide-in">{s.node}</div>
+          </section>
+        ))}
       </main>
-      <Footer />
-    </>
+
+      <button type="button" className="nav nav-prev" onClick={() => go(cur - 1)} disabled={cur === 0} aria-label="이전 장">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      <button type="button" className="nav nav-next" onClick={() => go(cur + 1)} disabled={cur === slides.length - 1} aria-label="다음 장">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+
+      <div className="progress" aria-hidden="true">
+        <span style={{ width: `${((cur + 1) / slides.length) * 100}%` }} />
+      </div>
+
+      {toc ? (
+        <div className="toc" role="dialog" aria-modal="true" aria-label="목차" onClick={() => setToc(false)}>
+          <div className="toc-in" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="btn-toc toc-close" onClick={() => setToc(false)}>닫기</button>
+            <ol>
+              {groups.map((g, gi) => (
+                <li key={g.label}>
+                  <button
+                    type="button"
+                    className="display"
+                    onClick={() => {
+                      setToc(false);
+                      go(g.first, true);
+                    }}
+                  >
+                    <span>{pad(gi + 1)}</span>
+                    {g.label}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 }

@@ -24,9 +24,9 @@ test("설문 서버 주소와 전송 코드가 없다", () => {
 });
 
 test("화면 글에 금지 문자가 없다", () => {
-  const content = readFileSync("src/content.js", "utf8");
-  assert.doesNotMatch(content, /[—–·•]/u);
-  assert.doesNotMatch(content, /\p{Extended_Pictographic}/u);
-  assert.doesNotMatch(content, /것[ ."',\])]/);
-  assert.doesNotMatch(content, /합니다/);
+  const text = readFileSync("src/slides.jsx", "utf8");
+  assert.doesNotMatch(text, /[—–·•]/u);
+  assert.doesNotMatch(text, /\p{Extended_Pictographic}/u);
+  assert.doesNotMatch(text, /것[ ."',\])<]/);
+  assert.doesNotMatch(text, /합니다/);
 });
