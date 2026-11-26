@@ -30,3 +30,10 @@ test("화면 글에 금지 문자가 없다", () => {
   assert.doesNotMatch(text, /것[ ."',\])<]/);
   assert.doesNotMatch(text, /합니다/);
 });
+
+test("화면 글에 쉼표가 없다 (숫자 안 쉼표만 허용)", () => {
+  const text = readFileSync("src/slides.jsx", "utf8");
+  const segments = text.match(/"[^"\n]*[가-힣][^"\n]*"|>[^<>{}\n]*[가-힣][^<>{}\n]*<|'[^'\n]*[가-힣][^'\n]*'/g) || [];
+  const bad = segments.filter((s) => /(?<!\d),|,(?!\d)/.test(s));
+  assert.deepEqual(bad, []);
+});

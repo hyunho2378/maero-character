@@ -974,7 +974,12 @@ blockquote footer {
 .note {
   margin-top: var(--gap-3);
   max-width: 44em;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.note2 {
+  max-width: 44em;
+  color: var(--cream-dim);
 }
 
 .biz-art {
