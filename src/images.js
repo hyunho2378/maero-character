@@ -95,21 +95,6 @@ export const IMG = {
     1800,
     415
   ],
-  "banner_1118": [
-    "photos/banner_1118.webp",
-    820,
-    1093
-  ],
-  "booth_1118": [
-    "photos/booth_1118.webp",
-    820,
-    615
-  ],
-  "booth_survey_1118": [
-    "photos/booth_survey_1118.webp",
-    820,
-    615
-  ],
   "fest_crowd": [
     "photos/fest_crowd.webp",
     900,
@@ -125,40 +110,50 @@ export const IMG = {
     820,
     1093
   ],
-  "key09": [
-    "photos/key09.webp",
-    820,
-    1093
+  "rep_dong": [
+    "photos/rep_dong.webp",
+    1100,
+    825
   ],
-  "meeting_office_blur": [
-    "photos/meeting_office_blur.webp",
-    1200,
-    900
+  "rep_eun": [
+    "photos/rep_eun.webp",
+    1100,
+    825
   ],
-  "panel_1118": [
-    "photos/panel_1118.webp",
-    820,
-    1093
+  "rep_kdm": [
+    "photos/rep_kdm.webp",
+    1100,
+    644
   ],
-  "sejong_journey": [
-    "photos/sejong_journey.webp",
-    820,
-    1093
+  "rep_kodari": [
+    "photos/rep_kodari.webp",
+    900,
+    1200
   ],
-  "seongsu_banner_price": [
-    "photos/seongsu_banner_price.webp",
-    820,
-    1093
+  "rep_office": [
+    "photos/rep_office.webp",
+    1100,
+    825
   ],
-  "seongsu_display": [
-    "photos/seongsu_display.webp",
-    820,
-    615
+  "rep_sejong": [
+    "photos/rep_sejong.webp",
+    900,
+    1200
   ],
-  "seongsu_price3000": [
-    "photos/seongsu_price3000.webp",
-    820,
-    615
+  "rep_selfie": [
+    "photos/rep_selfie.webp",
+    1100,
+    825
+  ],
+  "rep_shin": [
+    "photos/rep_shin.webp",
+    1100,
+    825
+  ],
+  "rep_wall": [
+    "photos/rep_wall.webp",
+    900,
+    1200
   ],
   "tattoo_glow": [
     "photos/tattoo_glow.webp",
@@ -187,11 +182,6 @@ export const IMG = {
   ],
   "os_analytics": [
     "shots/os_analytics.webp",
-    1300,
-    813
-  ],
-  "os_collect": [
-    "shots/os_collect.webp",
     1300,
     813
   ],
