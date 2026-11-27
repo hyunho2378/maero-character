@@ -3,23 +3,34 @@ import { asset, pages, matchRoute } from "./pages.jsx";
 
 const NAV = [
   ["/character", "캐릭터"],
-  ["/story", "이야기"],
+  ["/story", "브랜드 스토리"],
   ["/goods", "굿즈"],
-  ["/together", "함께하기"],
-  ["/news", "기록"]
+  ["/business", "비즈니스"],
+  ["/log", "활동 기록"]
 ];
+
+const REDIRECT = { "/together": "/business", "/news": "/log" };
 
 function readPath() {
   const raw = window.location.hash.replace(/^#/, "");
-  return raw.startsWith("/") ? raw.replace(/\/+$/, "") || "/" : "/";
+  const p = raw.startsWith("/") ? raw.replace(/\/+$/, "") || "/" : "/";
+  return REDIRECT[p] || p;
 }
 
 export default function App() {
   const [path, setPath] = useState(readPath());
 
   useEffect(() => {
+    const raw = window.location.hash.replace(/^#/, "").replace(/\/+$/, "");
+    if (REDIRECT[raw]) window.location.replace(`#${REDIRECT[raw]}`);
+  }, []);
+
+  useEffect(() => {
     const onHash = () => {
-      setPath(readPath());
+      const p = readPath();
+      const raw = window.location.hash.replace(/^#/, "").replace(/\/+$/, "");
+      if (REDIRECT[raw]) window.location.replace(`#${p}`);
+      setPath(p);
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", onHash);

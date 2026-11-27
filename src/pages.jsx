@@ -172,7 +172,7 @@ function Proof() {
   ];
   return (
     <Band tone="soft">
-      <Head label="BEHIND THE SCENES" title="마에로를 만든|사람과 장면" desc="사무국과 마주 앉고 키링을 들고 현장을 걷던 날들" />
+      <Head label="ACTIVITY" title="마에로를 만든|사람과 장면" desc="사무국과 마주 앉고 키링을 들고 현장을 걷던 날들" />
       <div className="proof-grid">
         {items.map(([img, kind, t, l, alt]) => (
           <Reveal key={t}>
@@ -183,7 +183,7 @@ function Proof() {
         ))}
       </div>
       <div className="btns btns-center">
-        <Btn to="/news">기록 보기</Btn>
+        <Btn to="/log">활동 기록</Btn>
       </div>
     </Band>
   );
@@ -202,7 +202,7 @@ function Home() {
             <p>춘천마임축제 관객 캐릭터 마에로와 삐삐로</p>
             <div className="btns">
               <Btn to="/character">캐릭터 보기</Btn>
-              <Btn to="/story" tone="white">이야기</Btn>
+              <Btn to="/story" tone="white">브랜드 스토리</Btn>
             </div>
             <div className="meta">
               <p><b>PROJECT</b>춘천마임축제 관객 캐릭터 IP</p>
@@ -263,10 +263,10 @@ function Home() {
 
       <Split
         tone="soft"
-        label="STORY"
+        label="BRAND STORY"
         title="낮에는 물|밤에는 불"
         lines={["개막 아!水라장에서 젖고 폐막 도깨비난장에서 달아오르는 하루"]}
-        btns={<Btn to="/story">이야기 보기</Btn>}
+        btns={<Btn to="/story">브랜드 스토리</Btn>}
         media={
           <div className="pair">
             <Pic n="fest_crowd" alt="물을 맞으며 즐기는 아!水라장 관객" c="photo" />
@@ -288,10 +288,10 @@ function Home() {
       <Split
         tone="soft"
         rev
-        label="TOGETHER"
-        title="사무국과 가게가|함께 쓰는 마에로"
+        label="BUSINESS"
+        title="파트너십과|라이선스"
         lines={["권리 확인 협약 날인과 축제 로고 사용 허락", "축제가 끝난 뒤에도 가게의 포장과 간판에 마에로"]}
-        btns={<Btn to="/together">함께하기</Btn>}
+        btns={<Btn to="/business">비즈니스 모델</Btn>}
         media={<Pic n="rep_selfie" alt="성수 팝업 매장 앞에 선 주현호 대표" c="photo" />}
       />
     </>
@@ -569,11 +569,11 @@ function Pipiro() {
   );
 }
 
-/* 이야기 */
+/* 브랜드 스토리 */
 function Research() {
   return (
     <Band tone="soft">
-      <Head label="RESEARCH" title="관객이 들려준|물과 불과 키링" desc="소비자 패널과 현장 관객에게 물은 결과" />
+      <Head label="RESEARCH" title="고객 조사|관객 설문 결과" desc="소비자 패널과 현장 관객에게 물은 결과" />
       <div className="charts">
         <Reveal className="chart">
           <h3 className="display">후기에서 가장 많이 나온 말</h3>
@@ -606,15 +606,15 @@ function Story() {
       <section className="photo-hero">
         <Pic n="fest_crowd" alt="물을 맞으며 즐기는 아!水라장 관객" c="ph-img" />
         <div className="ph-copy wrap">
-          <p className="label">STORY</p>
+          <p className="label">BRAND STORY</p>
           <Lines2 title="물로 시작해|불로 끝나는 축제" tag="h1" />
           <p>춘천마임축제 관객의 하루</p>
         </div>
       </section>
 
       <Split
-        label="FIRST VISIT"
-        title="축제에 처음 온|관객"
+        label="TARGET"
+        title="타깃 고객|축제에 처음 온 관객"
         lines={["2026년 관객의 절반이 처음 온 사람", "낯설게 도착해 조용히 둘러보다 물을 만남"]}
         media={<Pic n="postcard_arrive" alt="마에로와 삐삐로가 도착하는 장면 엽서 시안" c="photo tall-photo" />}
       />
@@ -648,7 +648,7 @@ function Story() {
       <Bridge>KEY INSIGHT 관객은 물과 불의 하루를 기억하고 키링을 갖고 싶어 함</Bridge>
 
       <Band>
-        <Head label="SCENARIO" title="축제의 전과 중과 후로|이어지는 마에로" desc="관객이 도착해서 떠날 때까지" />
+        <Head label="CUSTOMER JOURNEY" title="고객 여정|축제 전과 중과 후" desc="관객이 도착해서 떠날 때까지" />
         <div className="flow3">
           {[
             ["postcard_arrive", "BEFORE", "축제 전", "춘천역과 시내 정류장에 걸린 파란 가면과 빨간 가면 마에로", "도착 장면 엽서 시안"],
@@ -710,7 +710,7 @@ function Goods() {
       />
       <Bridge tone="yellow">그림이 손에 쥘 물건이 되는 다섯 장면</Bridge>
       <Band tone="soft">
-        <Head label="DESIGN STEP" title="마에로가 굿즈가 되는|다섯 장면" desc="먼저 만들어 보고 현장에서 확인" />
+        <Head label="PRODUCT DEVELOPMENT" title="굿즈 개발 과정|원화에서 출시가까지" desc="먼저 만들어 보고 현장에서 확인" />
         <div className="steps">
           {steps.map(([img, t, l, c], i) => (
             <Reveal key={t}>
@@ -726,7 +726,7 @@ function Goods() {
   );
 }
 
-/* 함께하기 */
+/* 비즈니스 */
 function Together() {
   const process = [
     ["01", "굿즈 판매", "마에로 굿즈를 먼저 팔고", "지자체 승인을 기다리지 않음"],
@@ -735,30 +735,30 @@ function Together() {
   ];
   return (
     <>
-      <PageTop tone="blue" label="TOGETHER" title="축제 사무국과 지역 가게와 함께" lines={["마에로가 축제 안팎에서 쓰이는 방법"]} />
+      <PageTop tone="blue" label="BUSINESS" title="비즈니스 모델" lines={["캐릭터 IP로 만드는 파트너십과 라이선스와 수익"]} />
       <Split
-        label="AGREEMENT"
-        title="사무국과|도장을 찍은 날"
+        label="PARTNERSHIP"
+        title="파트너십|권리 확인 협약"
         lines={["2026. 11. 16. 권리 확인 협약 양측 날인", "마에로와 삐삐로의 권리는 주현호 대표가 보유", "축제 이름과 로고를 쓰기 전 시안은 사무국과 협의"]}
         media={<Pic n="agree_pair" alt="축제 사무국과 날인한 권리 확인 협약서" c="shot" />}
       />
       <Split
         tone="yellow"
         rev
-        label="FESTIVAL OFFICE"
-        title="축제 사무국과|마주 앉은 날"
+        label="PARTNERSHIP"
+        title="운영 계약|축제 사무국"
         lines={["축제 이름과 로고 사용 허락과 공식 리플렛 지원", "관객 후기와 설문 결과를 해마다 받아 보는 운영계약", "축제 뒤에도 떠올리게 하는 상품을 사무국이 최종 과제로 제시"]}
         media={<Pic n="rep_office" alt="사무국 기획팀장과 마주 앉은 주현호 대표" c="photo" />}
       />
       <Split
-        label="LOCAL SHOP"
-        title="가게 진열대에|놓인 마에로"
+        label="LICENSE"
+        title="라이선스|지역 가게 사용권"
         lines={["축제가 끝난 뒤에도 가게의 포장과 간판과 판매 상품에 마에로", "지역 업체가 장면 굿즈를 팔고 판매 차익의 20%를 정산", "2027년 춘천 가게 사용권 5곳이 첫 목표"]}
         media={<Pic n="rep_wall" alt="캐릭터 굿즈 매장 키링 진열벽 앞의 주현호 대표" c="photo tall-photo" />}
       />
-      <Bridge>BUT 하나의 캐릭터가 세 갈래 수익으로 이어짐</Bridge>
+      <Bridge>하나의 캐릭터 IP가 세 갈래 수익으로 이어짐</Bridge>
       <Band tone="soft">
-        <Head label="BUSINESS" title="굿즈에서|계약으로" desc="2027년 춘천 매출 목표는 7,286만 원" />
+        <Head label="REVENUE MODEL" title="수익 구조|굿즈에서 계약까지" desc="2027년 춘천 매출 목표는 7,286만 원" />
         <div className="process">
           {process.map(([n, t, a, b]) => (
             <Reveal key={n}>
@@ -772,7 +772,7 @@ function Together() {
       </Band>
       <Split
         label="EXPANSION"
-        title="춘천에서|정선과 동해로"
+        title="사업 확장|정선과 동해"
         lines={["정선아리랑제를 여는 정선아리랑문화재단에 제안", "묵호 도째비페스타를 여는 동해문화관광재단에 제안", "같은 방식으로 2029년 축제 8곳에서 매출 11억 726만 원 목표"]}
         media={
           <div className="pair small">
@@ -807,7 +807,7 @@ const NEWS = [
 function News() {
   return (
     <>
-      <PageTop tone="yellow" label="JOURNAL" title="마에로가 걸어온 길" lines={["사람을 만나고 현장을 걷고 손으로 만든 날들"]} />
+      <PageTop tone="yellow" label="ACTIVITY LOG" title="활동 기록" lines={["사람을 만나고 현장을 걷고 손으로 만든 날들"]} />
       <Band c="feed">
         {NEWS.map(([d, t, lines, img, alt, shot], i) => (
           <Reveal key={d + t} className={`entry ${i % 2 ? "rev" : ""}`}>
@@ -834,10 +834,10 @@ const ROUTES = [
   ["/character/blue", Blue, "블루 마에로"],
   ["/character/red", Red, "레드 마에로"],
   ["/character/pipiro", Pipiro, "삐삐로"],
-  ["/story", Story, "이야기"],
+  ["/story", Story, "브랜드 스토리"],
   ["/goods", Goods, "굿즈"],
-  ["/together", Together, "함께하기"],
-  ["/news", News, "기록"]
+  ["/business", Together, "비즈니스"],
+  ["/log", News, "활동 기록"]
 ];
 
 export const pages = ROUTES;
